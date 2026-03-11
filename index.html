@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Get Well Soon 💗</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:linear-gradient(135deg,#ffd6e7,#ffeef6);
+  font-family:Arial, sans-serif;
+  text-align:center;
+}
+
+h1{
+  color:#e754a6;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:#ff69b4;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#surprise{
+  display:none;
+  margin-top:25px;
+}
+
+.flowers{
+  font-size:60px;
+  animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0px);}
+}
+
+.message{
+  margin-top:15px;
+  font-size:22px;
+  color:#d63384;
+}
+
+.heart{
+  position:absolute;
+  color:#ff69b4;
+  font-size:20px;
+  animation:rise 4s linear infinite;
+}
+
+@keyframes rise{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-200px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Click for a little surprise 💗</h1>
+<button onclick="showSurprise()">Open</button>
+
+<div id="surprise">
+  <div class="flowers">💐🌸🌷🌹🌸💐</div>
+  <div class="message">
+    Hey, I know you're not feeling well.<br>
+    I hope you get better soon 💗<br>
+    Sending you a little bouquet to brighten your day.
+  </div>
+</div>
+
+<script>
+function showSurprise(){
+  document.getElementById("surprise").style.display="block";
+  createHearts();
+}
+
+function createHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.bottom="0";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove()},4000);
+  },400);
+}
+</script>
+
+</body>
+</html>
